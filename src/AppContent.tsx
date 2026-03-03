@@ -4,6 +4,7 @@ import { Globe, Menu, X, ChevronRight, Instagram, Linkedin, Mail, Lock } from 'l
 import Visualizer from './components/Visualizer';
 import SketchTool from './components/SketchTool';
 import AdminDashboard from './components/AdminDashboard';
+import ContactForm from './components/ContactForm';
 import { motion } from 'motion/react';
 import { generateBasquiatArt } from './services/imageService';
 
@@ -15,6 +16,13 @@ export default function App() {
   
   // The logo provided by the user
   const logoUrl = "https://storage.googleapis.com/aistudio-user-uploads/77392031227/sb_gartex_logo.png"; // Placeholder for the actual uploaded image path
+
+  const scrollToContact = () => {
+    setActiveTab('home');
+    setTimeout(() => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  };
 
   useEffect(() => {
     const loadArt = async () => {
@@ -109,7 +117,10 @@ export default function App() {
                     <button className="btn-primary w-full sm:w-auto" onClick={() => setActiveTab('portfolio')}>
                       {t('hero.cta')}
                     </button>
-                    <button className="btn-outline w-full sm:w-auto flex items-center justify-center gap-2">
+                    <button 
+                      onClick={scrollToContact}
+                      className="btn-outline w-full sm:w-auto flex items-center justify-center gap-2"
+                    >
                       Contact Us <ChevronRight size={18} />
                     </button>
                   </div>
@@ -136,6 +147,11 @@ export default function App() {
                   </div>
                 ))}
               </div>
+            </section>
+
+            {/* Contact Section */}
+            <section className="py-24 px-6">
+              <ContactForm />
             </section>
           </>
         )}
@@ -211,6 +227,7 @@ export default function App() {
               <li><button onClick={() => setActiveTab('portfolio')} className="hover:text-turquoise">Portfolio</button></li>
               <li><button onClick={() => setActiveTab('visualizer')} className="hover:text-turquoise">3D Visualizer</button></li>
               <li><button onClick={() => setActiveTab('sketch')} className="hover:text-turquoise">Sketch Tool</button></li>
+              <li><button onClick={scrollToContact} className="hover:text-turquoise">Contact</button></li>
             </ul>
           </div>
 
