@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-900: #0A192F;
+  --color-navy-800: #112240;
+  --color-turquoise: #64FFDA;
+  --color-turquoise-dark: #45BBA7;
+  
+  --font-sans: "Montserrat", "Pretendard", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-navy-900 text-slate-300 antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-white font-semibold tracking-tight;
+  }
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-md border border-white/10;
+}
+
+.btn-primary {
+  @apply bg-turquoise text-navy-900 px-6 py-3 rounded-md font-bold transition-all hover:bg-turquoise-dark hover:scale-105 active:scale-95;
+}
+
+.btn-outline {
+  @apply border border-turquoise text-turquoise px-6 py-3 rounded-md font-bold transition-all hover:bg-turquoise/10;
+}
